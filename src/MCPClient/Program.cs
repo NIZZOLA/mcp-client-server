@@ -2,6 +2,18 @@
 using Azure.Identity;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
+using Microsoft.Extensions.Configuration;
+using Azure;
+
+var configuration = new ConfigurationBuilder()
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+    .AddJsonFile("appsettings.Development.json", optional: true, reloadOnChange: true)
+    .Build();
+
+string openaiUrl = configuration["AzureOpenAi:Url"] ?? "";
+string openaiKey = configuration["AzureOpenAi:Key"] ?? "";
+string mcpServerUrl = configuration["MCPServer:Url"] ?? "http://localhost:5000/mcp";
 
 //local
 /*
@@ -17,7 +29,7 @@ var clientTransport = new SseClientTransport(
     new SseClientTransportOptions
     {
         Name = "MCPServer",
-        Endpoint = new Uri("http://localhost:5000/mcp")
+        Endpoint = new Uri(mcpServerUrl)
     });
 
 var mcpClient = await McpClientFactory.CreateAsync(clientTransport);
@@ -34,23 +46,11 @@ foreach (var tool in tools)
     Console.WriteLine(new string('-', 30));
 }
 
-// Execute a tool (this would normally be driven by LLM tool invocations).
-/*
-var result = await mcpClient.CallToolAsync(
-    "echo",
-    new Dictionary<string, object?>() { ["message"] = "Hello MCP!" },
-    cancellationToken: CancellationToken.None);
-
-// echo always returns one and only one text content object
-Console.WriteLine(result.Content.First(c => c.Type == "text").ToString());
-*/
-
-
 // Create an IChatClient using Azure OpenAI.
 IChatClient client =
     new ChatClientBuilder(
-        new AzureOpenAIClient(new Uri("https://nizzola.openai.azure.com/"),
-        new DefaultAzureCredential())
+        new AzureOpenAIClient(new Uri(openaiUrl),
+        new AzureKeyCredential(openaiKey))
         .GetChatClient("gpt-4o").AsIChatClient())
     .UseFunctionInvocation()
     .Build();
@@ -59,8 +59,9 @@ IChatClient client =
 List<ChatMessage> messages = [];
 while (true)
 {
-    Console.Write("Prompt: ");
-    messages.Add(new(ChatRole.User, Console.ReadLine()));
+    Console.Write("Digite o nome da cidade:");
+    var question = Console.ReadLine()?.Trim();
+    messages.Add(new(ChatRole.User, $"Qual a temperatura em:{question}"));
 
     List<ChatResponseUpdate> updates = [];
     await foreach (ChatResponseUpdate update in client

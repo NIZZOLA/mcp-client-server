@@ -15,6 +15,10 @@ public class WeatherTools
     {
         _httpClient = httpClient;
         _apiKey = configuration["OpenWeatherMap:ApiKey"];
+        if (_apiKey == null)
+        {
+            throw new ArgumentNullException("OpenWeather key not rovided in configuration.");
+        }
     }
 
     [McpServerTool, Description ("Obtém a temperatura atual de uma cidade")]
