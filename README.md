@@ -18,7 +18,31 @@ O repositório possui dois projetos que demonstram como criar e consumir serviços
 ## Estrutura do Projeto
 
 - `McpWeatherServer/`: Implementação do servidor MCP com integração de IA.
+
+### Bibliotecas Utilizadas
+
+Este projeto utiliza as seguintes bibliotecas NuGet:
+
+- **Microsoft.AspNetCore.Http**: Fornece tipos para manipulação de requisições e respostas HTTP.
+- **Microsoft.Extensions.Http**: Suporte para integração e configuração de clientes HTTP.
+- **ModelContextProtocol**: Protocolo para modelagem de contexto, útil para comunicação e integração de modelos.
+- **ModelContextProtocol.AspNetCore**: Integração do ModelContextProtocol com aplicações ASP.NET Core.
+- **Microsoft.Extensions.Hosting**: Suporte para aplicações hospedadas e gerenciamento de ciclo de vida.
+- **System.Net.Http.Json**: Extensões para serialização e desserialização JSON em requisições HTTP.
+
 - `MCPClient/`: Implementação do cliente MCP para envio e recebimento de mensagens.
+
+# MCPClient - Bibliotecas Utilizadas
+
+Este projeto utiliza as seguintes bibliotecas NuGet:
+
+- **Azure.AI.OpenAI**: Cliente para acessar serviços OpenAI via Azure.
+- **Azure.Identity**: Fornece métodos de autenticação para serviços Azure.
+- **Microsoft.Extensions.AI**: Extensões para integração de IA em aplicações .NET.
+- **Microsoft.Extensions.AI.OpenAI**: Integração de IA OpenAI com extensões Microsoft.
+- **ModelContextProtocol**: Protocolo para contexto de modelo (versão pré-lançamento).
+- **ModelContextProtocol.AspNetCore**: Integração do protocolo de contexto de modelo com ASP.NET Core (versão pré-lançamento).
+ 
 - `README.md`: Este arquivo de documentação.
 
 ## Como Executar
