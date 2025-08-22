@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "McpWeatherServer", "McpWeatherServer.csproj", "{B0956820-0B69-D85D-162D-83576B986F91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MCPClient", "..\MCPClient\MCPClient.csproj", "{E0D55F2A-A8EB-4544-A747-703238059329}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B0956820-0B69-D85D-162D-83576B986F91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0956820-0B69-D85D-162D-83576B986F91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0956820-0B69-D85D-162D-83576B986F91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0956820-0B69-D85D-162D-83576B986F91}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0D55F2A-A8EB-4544-A747-703238059329}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0D55F2A-A8EB-4544-A747-703238059329}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0D55F2A-A8EB-4544-A747-703238059329}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0D55F2A-A8EB-4544-A747-703238059329}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E8E8B760-1E39-460C-82A5-C43CD9B99C3B}
+	EndGlobalSection
+EndGlobal
